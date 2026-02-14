@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seni seviyorum</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#1a0f2e,#3b1d4f);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+
+h1{
+  margin-bottom:10px;
+  font-size:32px;
+}
+
+.sub{
+  opacity:.8;
+  margin-bottom:20px;
+}
+
+#arena{
+  position:relative;
+}
+
+#me{
+  width:220px;
+  border-radius:20px;
+  transition:transform .1s ease;
+  cursor:pointer;
+  box-shadow:0 15px 40px rgba(0,0,0,.6);
+}
+
+#counter{
+  margin-top:15px;
+  font-size:20px;
+  opacity:.9;
+}
+
+.apology{
+  margin-top:20px;
+  font-size:18px;
+  opacity:.8;
+}
+
+.punch{
+  position:absolute;
+  font-size:30px;
+  animation:pop .5s forwards;
+  pointer-events:none;
+}
+
+@keyframes pop{
+  0%{transform:scale(0); opacity:1;}
+  70%{transform:scale(1.5);}
+  100%{transform:scale(1); opacity:0;}
+}
+
+.shake{
+  animation:shake .3s;
+}
+
+@keyframes shake{
+  0%{transform:translate(0)}
+  20%{transform:translate(-10px,5px) rotate(-5deg)}
+  40%{transform:translate(10px,-5px) rotate(5deg)}
+  60%{transform:translate(-10px,5px) rotate(-5deg)}
+  80%{transform:translate(10px,-5px) rotate(5deg)}
+  100%{transform:translate(0)}
+}
+
+button{
+  margin-top:15px;
+  padding:10px 16px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d8d;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff6aa7;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Talha'yı döv</h1>
+<div class="sub">çok kaba birisiyim özür dilerim</div>
+
+<div id="arena">
+  <img src="me.png" id="me">
+</div>
+
+<div id="counter">Atılan tokat: 0</div>
+
+<div class="apology" id="apology"></div>
+
+<button onclick="forgive()">Affetmek istiyorum!</button>
+
+<script>
+let count = 0;
+const img = document.getElementById("me");
+const counter = document.getElementById("counter");
+const apology = document.getElementById("apology");
+const arena = document.getElementById("arena");
+
+img.addEventListener("click", (e)=>{
+  count++;
+  counter.innerText = "Atılan tokat: " + count;
+
+  img.classList.add("shake");
+  setTimeout(()=>img.classList.remove("shake"),300);
+
+  for(var i = 0; i < 10; i++){
+    const punch = document.createElement("div");
+    punch.classList.add("punch");
+    punch.style.left = (e.clientX - arena.offsetLeft) + "px";
+    punch.style.top = (e.clientY - arena.offsetTop) + "px";
+    punch.innerText = "👊";
+    arena.appendChild(punch);
+    setTimeout(()=>punch.remove(),500);
+  }
+
+  if(count==10){
+    apology.innerText="Özür dilerim evet hak ettim";
+  }
+  if(count==25){
+    apology.innerText="Esra cidden özür dilerim ❤️";
+  }
+  if(count==50){
+    apology.innerText="Lütfen beni affet";
+  }
+});
+
+function forgive(){
+  document.body.innerHTML = `
+  <div style="
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#1a0f2e,#3b1d4f);
+    color:white;
+    padding:60px;
+    font-family:Arial, sans-serif;
+    font-size: 5px;
+  ">
+
+  <h1 style="font-size:28px; margin-bottom:20px;">Özür dilerim</h1>
+
+  <p style="font-size:17px; max-width:700px; line-height:1.8; opacity:.95;">
+  Esra Birtanem Çok özür dilerim<br><br>
+
+  Sana karşı kaba davrandım.  
+  O anki sinirim, düşüncesizliğim ya da kafamın karışıklığı  
+  seni üzmem için bir sebep değil.  
+  Bu yaptığımın arkasına saklanabileceğim hiçbir bahane yok.<br><br>
+
+  Seni kırmak istemedim.  
+  Ama istememek yetmiyor, farkındayım.  
+  Davranışlarımın sorumluluğunu alıyorum.<br><br>
+
+  Sen benim için değerlisin.  
+  Hislerini hafife almak istemiyorum.  
+  Bir daha böyle birşeyi sana yaşatmayacağımı bilmeni ve beni affetmeni istiyorum<br><br>Çok özür dilerim çok kabaydım ve bunu anlıyorum :(<br><br>
+
+  Birtanem ne olur beni affet<br><br>
+
+  <span style="font-size:18px; opacity:.8;">Seni seviyorum</span>
+  </p>
+
+  </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>
